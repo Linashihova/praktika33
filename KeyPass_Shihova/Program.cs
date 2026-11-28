@@ -5,11 +5,14 @@ builder.Services.AddSwaggerGen(option => {
         Version = "v1",
         Title = "Инструментарий",
     });
-    string PathFile = Path.Combine(AppContext.BaseDirectory, "KeePass.xml");
+    string PathFile = Path.Combine(AppContext.BaseDirectory, "KeyPass_Shihova.xml");
     option.IncludeXmlComments(PathFile);
 });
 
 var app = builder.Build();
+
+using (var db = new KeyPass_Shihova.Classes.DatabaseManager()) { }
+
 app.UseSwagger();
 app.UseRouting();
 app.UseEndpoints(endpoints => {
